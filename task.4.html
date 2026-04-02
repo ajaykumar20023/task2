@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+
+body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #f2f2f2;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+    }
+
+    button {
+      padding: 10px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin: 10px auto;
+      padding: 10px;
+      width: 300px;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 5px;
+    }
+
+    .deleteBtn {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>To-Do List</h1>
+
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    function addTask() {
+      let input = document.getElementById("taskInput");
+      let taskText = input.value;
+
+      if (taskText === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      // Create list item
+      let li = document.createElement("li");
+      li.textContent = taskText;
+
+      // Create delete button
+      let deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.classList.add("deleteBtn");
+
+      // Delete functionality
+      deleteBtn.onclick = function () {
+        li.remove();
+      };
+
+      // Append button to list item
+      li.appendChild(deleteBtn);
+
+      // Add list item to ul
+      document.getElementById("taskList").appendChild(li);
+
+      // Clear input
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
+</style>
+</body>
+</html>
